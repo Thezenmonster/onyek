@@ -18,7 +18,7 @@ The review is AI-assisted with human accountability; it is not claimed to be han
 
 ## Format
 
-Each file under `records/` is a single advisory in [OSV schema](https://ossf.github.io/osv-schema/) format, validated against the published JSON Schema. Records currently carry the `x_ONYEK` experimental prefix; the `x_` is dropped once the `ONYEK` prefix is allocated by osv.dev.
+Each file under `records/` is a single advisory in [OSV schema](https://ossf.github.io/osv-schema/) format, validated against the published JSON Schema. Records carry the `x_ONYEK` prefix. The `x_` marks an identifier outside the prefixes registered in the OSV schema.
 
 ## Notes for deployers
 

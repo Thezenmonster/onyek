@@ -31,3 +31,9 @@ The vulnerable code runs in a scheduled background job that distils saved transc
 Command injection through the audit tool's page URL and report path on macOS and Linux. Introduced in 1.4.0, fixed in 1.8.2. OWASP MCP Top 10: MCP05:2025.
 
 The audit tool was marked read-only, which meant a client that auto-approves read-only tools would run it without asking, although that label is only an unverified hint set by the tool's own author rather than anything the client checks. Because the audited page's own URL also reached the shell, a hostile web page could trigger the flaw simply by being audited, with no need to steer the model. Treat a read-only label as the author's claim rather than a guarantee, and upgrade to 1.8.2 or later.
+
+## x_ONYEK-2026-0007: @nl4ever/sshmcp
+
+Local command injection through the local path of the directory transfer tools. Introduced in 1.1.0, fixed in 2.5.0. OWASP MCP Top 10: MCP05:2025.
+
+A team may approve this server on the understanding that its commands run on remote machines. In affected releases, a directory transfer could also run a command on the computer that runs the server, which is often the user's own. Whether an approval prompt would reveal this depends on the client. The commit that contains the fix describes a new feature and does not mention a security change, so a team that updates only for announced security fixes could miss it. Upgrade to 2.5.0 or later.

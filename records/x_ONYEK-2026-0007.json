@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.9.1",
+  "id": "x_ONYEK-2026-0007",
+  "modified": "2026-12-22T19:27:16Z",
+  "published": "2026-12-22T19:25:06Z",
+  "summary": "Local command injection through the local path of the directory transfer tools",
+  "details": "@nl4ever/sshmcp is a Model Context Protocol server that runs commands and transfers files on remote servers over SSH. Its upload_directory and download_directory tools pack and unpack a tar archive on the computer that runs the server. In affected releases, dist/ssh-manager.js placed the local_path argument inside double quotes in a tar command string and ran it with execSync. A POSIX shell still performs command substitution inside double quotes, so a path containing shell syntax could run a command on that computer with the privileges of the server.\n\nThe local_path argument is supplied by the model, and the server placed no restriction on shell characters in it. Uploads required the local path to exist already, while downloads created the destination directory if it was absent. A model can be steered by content it reads. Affected releases return remote command output to it, and from 2.1.0 the read_file tool also returns the contents of remote files. The remote commands these tools run are part of the server's purpose. This flaw is different because the command runs on the local machine. The finding applies to macOS and Linux. The Windows shell treats quoting differently and was not assessed.\n\nVersion 2.5.0 runs all three local tar commands through execFile with an argument array, so no shell interprets the path. The change was confirmed by reading the published 2.5.0 and 2.5.1 packages.\n\nThe affected range was established by inspecting every published release. Version 1.1.0 introduced the first vulnerable tar call, in directory uploads. Version 2.1.0 added a second with the download_directory tool, and 2.2.0 added a third for uploads that skip unchanged files. Releases up to and including 1.0.0 contain none of them. 2.4.0 is the last affected release.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "@nl4ever/sshmcp",
+        "purl": "pkg:npm/%40nl4ever/sshmcp"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "1.1.0"
+            },
+            {
+              "fixed": "2.5.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "PACKAGE",
+      "url": "https://www.npmjs.com/package/@nl4ever/sshmcp"
+    },
+    {
+      "type": "FIX",
+      "url": "https://github.com/NikolaNddTesla/ssh-mcp-server/commit/7202c1b92576b1f34637e258881411f61c15e3ca"
+    },
+    {
+      "type": "WEB",
+      "url": "https://github.com/NikolaNddTesla/ssh-mcp-server"
+    }
+  ],
+  "credits": [
+    {
+      "name": "Michael K Onyekwere",
+      "type": "ANALYST"
+    },
+    {
+      "name": "AgentScore",
+      "type": "TOOL"
+    }
+  ],
+  "database_specific": {
+    "cwe_ids": [
+      "CWE-78"
+    ],
+    "owasp_mcp_top10": [
+      "MCP05:2025"
+    ],
+    "deployer_note": "A team may approve this server on the understanding that its commands run on remote machines. In affected releases, a directory transfer could also run a command on the computer that runs the server, which is often the user's own. Whether an approval prompt would reveal this depends on the client. The commit that contains the fix describes a new feature and does not mention a security change, so a team that updates only for announced security fixes could miss it. Upgrade to 2.5.0 or later."
+  }
+}
